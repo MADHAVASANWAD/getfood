@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{adminbase::layoutt(~{::section})}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>admin Products page</title>
+    <link rel="stylesheet" href="../static/css/adminproduct.css" />
+</head>
+
+<body>
+    <section>
+        <div id="product-container">
+            <div id="form-container">
+                <div class="realaddform">
+                    <form action="/admin/adminAddProduct" th:object="${adminProductDTO}" method="post" id="realaddform"
+                        class="AddUpdateForm" enctype="multipart/form-data">
+                        <h1>Product</h1>
+                        <label for="name">Name </label>
+                        <input type="text" name="name" th:field="${adminProductDTO.name}" class="form-input"
+                            placeholder="Enter Product Name" required />
+                        <label for="describe">Describe </label>
+                        <input type="text" name="describe" th:field="${adminProductDTO.description}" class="form-input"
+                            placeholder="Describe" required />
+                            <label for="category">Category </label>
+                        <select name="category" id="category" th:field="${adminProductDTO.category}" class="form-input" >
+                            <Option th:value="null">select category</Option>
+                            <th:block th:each="c : ${categories}">
+                                <Option th:value="${c.name}" th:text="${c.name}"></Option>
+                            </th:block>
+                        </select>
+                        <label for="quantity">Quantity </label>
+                        <input type="number" name="quantity" class="form-input" th:field="${adminProductDTO.quantity}"
+                            placeholder="Enter Product Quantity" required />
+                        <label for="price">price </label>
+                        <input type="number" name="price" th:field="${adminProductDTO.price}" class="form-input"
+                            placeholder="Enter Product Price" required />
+                        <label for="image">Image </label>
+                        <input type="file" name="image" th:field="${adminProductDTO.image}" class="form-input"
+                            required />
+                        <button type="submit" class="form-button">Add Product</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="productBox">
+                <div id="categoriestitles">
+                    <strong>Id</strong>
+                    <strong>Name</strong>
+                    <strong>Quantity</strong>
+                    <strong>Price</strong>
+                    <strong>Edit Delete</strong>
+                </div>
+
+                <div id="allrecords" th:each="product : ${products}">
+
+                    <span th:text="${product.id}">1</span>
+                    <span th:text="${product.name}">burgerthis sis is</span>
+                    <span th:text="${product.quantity}">56</span>
+                    <span th:text="${product.price}">149.99</span>
+                    <span>
+                        <button id="updatebutton" class="Update-delete-button" onclick=showbox(true)>Update</button>
+                        <a class="Update-delete-button" th:href="@{/admin/product/delete/{id}(id=${product.id})}">Delete</a>
+                    </span>
+                    <dialog th:id="updatedialog" + ${product.id}>
+                        <form action="/admin/product/update" th:object="${adminProductDTO}" method="post" class="updateform"
+                            enctype="multipart/form-data">
+                            <h1>Update Product</h1>
+                            <label for="id">Id </label>
+                            <input type="text" th:value="${product.id}" name="id" th:field="${adminProductDTO.id}" />
+                            <label for="updatename">Name </label>
+                            <input type="text" th:value="${product.name}" name="name" th:field="${adminProductDTO.name}" />
+                            <label for="describe">Describe </label>
+                            <input type="text" th:value="${product.description}" name="describe" th:field="${adminProductDTO.description}"
+                                placeholder="Describe" />
+                            <label for="quantity">Quantity </label>
+                            <input type="text" th:value="${product.quantity}" name="quantity" th:field="${adminProductDTO.quantity}"
+                                placeholder="Enter Product Quantity" />
+                            <label for="price">price </label>
+                            <input type="text" th:value="${product.price}" name="price" th:field="${adminProductDTO.price}"
+                                placeholder="Enter Product Price" />
+                            <label for="image">Image </label>
+                            <input type="file" name="image" th:field="${adminProductDTO.image}" />
+                            <button type="submit"> Update</button>
+                            <button type="button" onclick=showbox(false)>Cancel</button>
+                        </form>
+                    </dialog>
+                </div>
+
+            </div>
+        </div>
+        <script>
+            const dialog = document.getElementById("updatedialog");
+            const showbox = (show) => show ? dialog.showModal() : dialog.close();
+        </script>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgb(221, 228, 233);
+}
+
+#profile-container {
+  background-color: white;
+  display: grid;
+  grid-template-rows: 3fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  width: 50vw;
+  height: 100vh;
+  box-shadow: 0 1px 3px rgb(226, 179, 179);
+  padding: 5%;
+  font-family: cursive;
+}
+
+#profile-container p {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgb(229, 224, 224);
+  margin-bottom: 2%;
+}
+
+#edit-toggle{
+  display: flex;
+  justify-content: end;
+  cursor: pointer;
+
+}

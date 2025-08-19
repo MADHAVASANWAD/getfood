@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navbar</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="../static/css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body>
+    <div th:fragment="updatedNavbar">
+        <nav id="navbar">
+            <a th:href="@{/user/menu}"><i class="fa-solid fa-burger"></i> Get Food</a>
+            <div id="navbar-center-div">
+                <a th:href="@{/user/menu}">MENU</a>
+                <a th:href="@{/myorders}">My Orders</a>
+                <form action="/user/search" method="post" id="inner-box">
+                <input type="text" name="search" placeholder="Search Here">
+                <button type="submit">Search</button>
+            </form>
+            </div>
+            <div id="navbar-second-div">
+                <a th:href="@{/user/profile}"><i class="fa-regular fa-user"></i> </a>
+                <a th:href="@{/user/cart}"><i class="fa-solid fa-cart-shopping"></i> </a>
+                <a th:href="@{/logout}"><i class="fa-solid fa-arrow-right-to-bracket"></i> Logout</a>
+            </div>
+        </nav>
+    </div>
+
+</body>
+
+</html>

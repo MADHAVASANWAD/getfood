@@ -1,0 +1,89 @@
+#leftfilterbar {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 50vh;
+    padding: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: transform 0.3s ease-in-out;
+}
+
+#leftfilterbar:hover {
+    transform: translateX(0);
+}
+
+#inner-box {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    padding: 10%;
+    gap: 16px;
+    width: 100%;
+    height: 30vh;
+border: 0.2px solid rgb(214, 214, 214);
+}
+
+#inner-box input[type="text"] {
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #1f2a44;
+    background-color: #f9fafb;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#inner-box input[type="text"]::placeholder {
+    color: #6b7280;
+}
+
+#inner-box input[type="text"]:focus {
+    border-color: #0c0e10;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+#inner-box button {
+    width: 50%;
+    padding: 10px;
+    margin-left: 30%;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 0.3px solid rgb(183, 183, 183);
+}
+
+#inner-box button:hover {
+    background-color: rgba(0, 0, 0, 0.813);
+    transform: translateY(-1px);
+    color: white;
+}
+
+#inner-box button:active {
+    transform: translateY(0);
+    background-color: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    #leftfilterbar {
+        width: 240px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    #leftfilterbar.active {
+        transform: translateX(0);
+    }
+}

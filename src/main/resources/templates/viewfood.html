@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view food page</title>
+    <link rel="stylesheet" th:href="@{/css/viewfood.css}">
+    <link rel="stylesheet" href="../static/css/viewfood.css">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body>
+    <div th:replace="~{navbar :: updatedNavbar}"></div>
+
+    <div id="view-container">
+        <div id="viewcard-container">
+            <div id="viewcardimg">
+                <img th:src="${item.base64image} ? 'data:image/jpg;base64,' + ${item.base64image} : ''"
+                    th:alt="'Image of ' + ${item.name}" th:unless="${item.base64image} == null"
+                    style=" padding-top: 3%; width: 20vw; height: 20vh" />
+                <a id="addtocart" th:href="@{/user/cart/insert/{id}(id=${item.id})}">Add To Cart</a>
+
+            </div>
+            <div id="foodDetails">
+                <div class="divdetails"><strong>Name : </strong>
+                    <div class="divdetails" th:text="${item.name}">burger</div>
+                </div>
+                <div class="description"> <strong>Description : </strong>
+                    <div class="divdetails" th:text="${item.description}">Lorem
+                        ipsum dolor sit amet consectetur
+                        adipisicing elit. Accusamus velit quas porro </div>
+                </div>
+                <div class="divdetails"><strong>Stock :</strong>
+                    <div class="divdetails" th:text="${item.quantity}">56</div>
+                </div>
+                <div class="divdetails"><strong>Discount : </strong> 0%</div>
+                <div class="divdetails"> <strong>Price : </strong>
+                    <div class="divdetails" th:text="${item.price}">156</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

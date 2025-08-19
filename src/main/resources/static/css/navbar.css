@@ -1,0 +1,42 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+#navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  width:100vw;
+  height: 7vh;
+  background-image: url('/img/home.jpg');
+  background-size: 100vw 100vh;
+  position:fixed;
+
+}
+#navbar-center-div{
+    justify-content: space-around;
+    width:30vw;
+}
+#navbar-second-div{
+    width:10vw;
+}
+
+navbar a {
+  display: inline;
+  justify-content: space-evenly;
+  margin-left: 4%;
+  margin-right:4%;
+  color: white;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  text-decoration: none;
+  font-size:20px;
+}
+a:hover {
+  box-shadow: 5px 5px 50px rgba(255, 255, 255, 0.594);
+  background-color: #ffffff22;
+  border-radius: 15px;
+}

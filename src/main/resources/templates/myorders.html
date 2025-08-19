@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/myorders.css}">
+    <link rel="stylesheet" href="../static/css/myorders.css">
+
+</head>
+
+<body>
+    <div th:replace="~{navbar :: updatedNavbar}"></div>
+    <div id="myorders-container">
+        <div id="myorders">
+            <div id="title">
+            <span>Order Id</span>
+            <span>Food Name</span>
+            <span>Quantity</span>
+            <span>Total Price</span>
+            <span>Payment-method</span>
+            <span>Order Date</span>
+            <span>Address</span>
+            <span>Delivery Date</span>
+            <span>Status</span>
+            </div>
+            <div id="record" th:each="orders : ${myorders}">
+                <p th:text="${orders.orderid}">9978-7845-6121-2213</p>
+                <p th:text="${orders.foodname}">pizza</p>
+                <p th:text="${orders.foodquantity}">5</p>
+                <p th:text="${orders.totalamount}">759.89</p>
+                <p th:text="${orders.paymentmethod}">Card_Payment</p>
+                <p th:text="${orders.orderdate}">12/07/2025</p>
+                <p th:text="${orders.deliveryaddress}">alandi,pune,maharashtra</p>
+                <p th:text="${orders.deliverydate}">25/07/2025</p>
+                <p th:text="${orders.orderstatus}">PENDING</p>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Login</title>
+  <link rel="stylesheet" th:href="@{/css/form.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+</head>
+
+<body>
+  <div th:replace="~{base :: beforeloginNavbar}"></div>
+  <div id="login-main-body">
+    <div id="logo">
+      <img th:src="@{/img/formLogo.jpg}" alt="register logo" />
+    </div>
+    <div id="form-container">
+      <form action="/register" th:object="${user}" method="post" id="formcss">
+        <h2>Register</h2>
+        <label for="fullname" class="form-label">Full Name</label>
+        <input type="text" class="username-input" th:field="${user.fullname}" id="fullname" name="fullname"
+          placeholder="Enter First Name" required />
+        <label for="email" class="form-label">Email </label>
+        <input type="text" class="username-input" th:field="${user.email}" id="email" name="email"
+          placeholder="Enter email" required />
+        <label for="phone" class="form-label">Phone</label>
+        <input type="text" class="username-input" id="phone" name="phone" th:field="${user.phone}"
+          placeholder="Enter your Phone number" required />
+        <label for="address" class="form-label">Address</label>
+        <input type="text" class="username-input" id="address" name="address" th:field="${user.address}"
+          placeholder="Enter your Address" required />
+        <label for="pincode" class="form-label">Pincode</label>
+        <input type="text" class="username-input" th:field="${user.pincode}" id="pincode" name="pincode"
+          placeholder="Enter your Phone number" required />
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="username-input" th:field="${user.username}" id="username" name="username"
+          placeholder="Enter username" required />
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="pass-input" th:field="${user.password}" id="password" name="password"
+          placeholder="Enter password" required />
+        <button type="submit" class="form-button">Sign Up</button>
+        Already user <a href="/signin">Login</a>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

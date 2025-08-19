@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{adminbase::layoutt(~{::section})}">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Categories Page</title>
+    <link rel="stylesheet" href="../static/css/adminproduct.css" />
+</head>
+<body>
+    <section>
+         <div id="product-container">
+            <div id="form-container">
+                <div class="realaddform">
+                    <form action="/admin/addCategory" th:object="${adminCategories}" method="post" id="realaddform" class="AddUpdateForm" >
+                        <h1>Category</h1>
+                        <label for="categoryname">Name</label>
+                        <input type="text" name="categoryname" th:field="${adminCategories.name}" class="form-input" placeholder="Enter Category Name" />
+                        <label for="categorydescribe">Description</label>
+                        <input type="text" name="categorydescribe" th:field="${adminCategories.description}" class="form-input" placeholder="Enter Description" />
+                        <button type="submit" class="form-button">Add Category</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="productBox">
+                <div id="categoriestitles">
+                    <span>Id</span>
+                    <span>Name</span>
+                    <span>Description</span>
+                    <span>Edit Delete</span>
+                </div>
+
+                <div id="allrecords" th:each="category : ${categories}">
+                    <span th:text="${category.id}">1</span>
+                    <span th:text="${category.name}">Electronics</span>
+                    <span th:text="${category.description}">Electronic gadgets and devices</span>
+                    <span>
+                        <button id="updatebutton" class="Update-delete-button" onclick="showbox(true)">Update</button>
+                        <a class="Update-delete-button" th:href="@{/admin/delete/category/{id}(id=${category.id})}">Delete</a>
+                    </span>
+                    <dialog id="updatedialog">
+                        <form action="/admin/updateCategory" th:object="${adminCategories}" method="post" class="updateform" >
+                            <h1>Update Category</h1>
+                             <label for="updatename">Id</label>
+                            <input type="text" th:value="${category.id}" name="updatename" th:field="${adminCategories.id}" placeholder="Enter Category id" />
+                            <label for="updatename">Name</label>
+                            <input type="text" th:value="${category.name}" name="updatename" th:field="${adminCategories.name}" placeholder="Enter Category Name" />
+                            <label for="categorydescribe">Description</label>
+                            <input type="text" th:value="${category.description}" name="categorydescribe" th:field="${adminCategories.description}" placeholder="Enter Description" />
+                            <button type="submit">Update</button>
+                            <button type="button" onclick="showbox(false)">Cancel</button>
+                        </form>
+                    </dialog>
+                </div>
+            </div>
+        </div>
+        <script>
+            const dialog = document.getElementById("updatedialog");
+            const showbox = (show) => show ? dialog.showModal() : dialog.close();
+        </script>
+    </section>
+</body>
+</html>

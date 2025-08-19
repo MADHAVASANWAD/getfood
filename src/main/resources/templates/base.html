@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body style="background-color: rgb(237, 237, 237);">
+
+    <div th:fragment="beforeloginNavbar">
+        <nav id="navbar">
+            <a th:href="@{/user/home}"><i class="fa-solid fa-burger"></i> Get Food</a>
+            <div id="navbar-center-div">
+                <a th:href="@{/home}">HOME</a>
+                <a th:href="@{/user/menu}">MENU</a>
+                <a th:href="@{/about}">ABOUT</a>
+                <a th:href="@{/contact}">CONTACT US</a>
+            </div>
+            <div id="navbar-second-div">
+                <a th:href="@{/register}"><i class="fa-regular fa-user"></i> </a>
+                <a th:href="@{/user/cart}"><i class="fa-solid fa-cart-shopping"></i> </a>
+                <a th:href="@{/signin}"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+            </div>
+        </nav>
+    </div>
+
+</body>
+
+</html>

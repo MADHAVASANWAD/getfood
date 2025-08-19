@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{adminbase::layoutt(~{::section})}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body>
+    <section>
+        <div id="main-container">
+            <div id="profile-container">
+                <img th:src="${admin.profilebase64} ? 'data:image/jpeg;base64,' + ${admin.profilebase64} : ''"
+                    alt="'Profile picture" id="profile-img"
+                    style="width: 6vw; height: 15vh; box-shadow: 0 1px 2px white; margin: 2%;" />
+                <h1 th:text="${admin.fullname}">John Doe</h1>
+                <p>
+                    <strong>User Id :</strong>
+                    <span th:text="${admin.id}">7984561238</span>
+                </p>
+                <p>
+                    <strong>Phone :</strong>
+                    <span th:text="${admin.phone}">7984561238</span>
+                </p>
+                <p>
+                    <strong>Email :</strong>
+                    <span th:text="${admin.email}">john.doe@example.com</span>
+                </p>
+                <p>
+                    <strong>Address :</strong>
+                    <span th:text="${admin.address}">New York, USA</span>
+                </p>
+                <p>
+                    <strong>Pincode :</strong>
+                    <span th:text="${admin.pincode}">412105</span>
+                </p>
+                <p>
+                    <strong>Username : </strong>
+                    <span th:text="${admin.username}">testuser</span>
+                </p>
+                <p>
+                    <strong>Password : </strong>
+                    <span>123</span>
+                </p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

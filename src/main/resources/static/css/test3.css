@@ -1,0 +1,194 @@
+/* Reset default styles for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container styling */
+#test3-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar styling */
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#navbar .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #007bff;
+}
+
+#navbar .nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+#navbar button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #007bff;
+    color: white;
+}
+
+#navbar button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+#navbar button:active {
+    transform: translateY(0);
+}
+
+/* Form container styling */
+#form-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dialog styling */
+dialog {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    padding: 24px;
+    background-color: #ffffff;
+    max-width: 400px;
+    width: 90%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: fadeIn 0.3s ease;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* Form styling */
+form.same {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+form.same label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 4px;
+}
+
+form.same input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+}
+
+form.same input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Button styling */
+form.same button {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form.same button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+form.same button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+form.same button[type="button"] {
+    background-color: #f1f3f5;
+    color: #333;
+}
+
+form.same button[type="button"]:hover {
+    background-color: #e0e2e5;
+}
+
+/* Animation for dialog */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -70%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    dialog {
+        width: 95%;
+        padding: 16px;
+    }
+
+    #navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    #navbar .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #navbar button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100vw;
+  height: 7vh;
+  position: fixed;
+  background-image: url('/img/home.jpg');
+  background-repeat: no-repeat;
+  background-size: 100vw;
+}
+
+#navbar-center-div {
+  display: flex;
+  width: 40vw;
+  gap: 10px;
+}
+
+#navbar-second-div {
+  width: 10vw;
+}
+
+
+#navbar a {
+  display: inline;
+  justify-content: space-evenly;
+  margin-left: 4%;
+  margin-right: 4%;
+  color: white;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+a:hover {
+  box-shadow: 5px 5px 50px rgba(255, 255, 255, 0.594);
+  background-color: #ffffff22;
+  border-radius: 15px;
+}
+
+p {
+  margin-top: 6%;
+  margin-bottom: 6%;
+}
+
+#home-main-container {
+  width: 100vw;
+  height: 100vh;
+  background-image: url('../img/home.jpg');
+  background-repeat: no-repeat;
+  background-size: 100vw 100vh;
+
+}
+
+#burger-png {
+  width: 50vw;
+  height: 60vh;
+  color: white;
+  font-family: Cursive;
+  text-decoration: none;
+  font-size: 20px;
+  text-align: center;
+  padding-left: 6%;
+}
+
+#main-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 94vh;
+  flex-direction: row;
+
+}
+
+
+#order-now {
+  display: inline-block;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  background-color: #ffcc00;
+  color: #333;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 200px;
+  height: 50px;
+}
+
+#order-now:hover {
+  background-color: #ffff00;
+  box-shadow: 5px 5px 50px rgba(255, 255, 255, 0.327);
+}
+
+#inner-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 50%;
+}
+
+#inner-box input {
+  width: 100%;
+  border-radius: 15px;
+  border: 0.5px solid rgb(200, 199, 199);
+  padding: 2%;
+    background-color: white;
+    text-align: center;
+
+}
+
+#inner-box button {
+  cursor: pointer;
+  width: 50%;
+  padding: 2%;
+  background-color: white;
+  border: 0.5px solid rgb(200, 199, 199);
+  border-radius: 15px;
+}
+
+#inner-box button:hover {
+    background-color: rgba(0, 0, 0, 0.538);
+color: white;
+ 
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{adminbase::layoutt(~{::section})}">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Users Page</title>
+    <link rel="stylesheet" href="../static/css/adminproduct.css" />
+</head>
+<body>
+    <section>
+         <div id="product-container">
+            <div id="form-container">
+                <div class="realaddform">
+                    <form action="/admin/adminregister" th:object="${user}" method="post" enctype="multipart/form-data" id="realaddform" class="AddUpdateForm">
+                        <h1>ADD ADMIN / USER</h1>
+                        <label for="username">NAME</label>
+                        <input type="text" name="username" th:field="${user.fullname}" class="form-input" placeholder="Enter Name" required />
+                        <label for="email">EMAIL</label>
+                        <input type="email" name="email" th:field="${user.email}" class="form-input" placeholder="Enter Email" required />
+                         <label for="username">USERNAME</label>
+                        <input type="text" name="username" th:field="${user.username}" class="form-input" placeholder="Enter username" required />
+                        <label for="password">PASSWORD</label>
+                        <input type="password" name="password" th:field="${user.password}" class="form-input" placeholder="Enter Password" required />
+                        <label for="role">ROLE</label>
+                        <select name="role" th:field="${user.role}" class="form-input" required>
+                            <option value="" disabled selected>SELECT ROLE</option>
+                            <option value="ROLE_ADMIN">ADMIN</option>
+                            <option value="ROLE_USER">USER</option>
+                        </select>
+                        <label for="profile2">Image </label>
+                        <input type="file" th:field="${user.profile2}" name="profile2" class="form-input" />
+                        <button type="submit" class="form-button">ADD A / U</button>
+                    </form>
+                </div>
+            </div>
+
+             <div id="productBox">
+                <div id="categoriestitles">
+                    <span>ID</span>
+                    <span>Username</span>
+                    <span>Email</span>
+                    <span>Role</span>
+                    <span>Actions</span>
+                </div>
+
+                <div id="allrecords" th:each="user : ${users}">
+                    <span th:text="${user.id}">1</span>
+                    <span th:text="${user.username}">john_doe</span>
+                    <span th:text="${user.email}">john.doe@example.com</span>
+                    <span th:text="${user.role}">User</span>
+                    <span>
+                        <button id="updatebutton" class="Update-delete-button" onclick="showbox(true)" >Edit</button>
+                    </span>
+                    <dialog id="updatedialog">
+                        <form action="" class="updateform">
+                            <h1>Edit User</h1>
+                            <label for="updatename">Username</label>
+                            <input type="text" name="updatename" th:value="${user.username}" placeholder="Enter Username" required />
+                            <label for="updateemail">Email</label>
+                            <input type="email" name="updateemail" class="form-input" th:value="${user.email}" placeholder="Enter Email" required />
+                            <label for="updatepassword">Password</label>
+                            <input type="password" name="updatepassword" class="form-input" placeholder="Enter New Password (optional)" />
+                            <label for="updaterole">Role</label>
+                            <select name="updaterole" th:value="${user.role}" required>
+                                <option value="ROLE_ADMIN" th:selected="${user.role == 'Admin'}">ADMIN</option>
+                                <option value="ROLE_USER" th:selected="${user.role == 'User'}">USER</option>
+                            </select>
+                            <button type="submit">Update</button>
+                            <button type="button" onclick="showbox(false)">Cancel</button>
+                        </form>
+                    </dialog>
+                </div>
+            </div>
+        </div>
+        <script>
+            const dialog = document.getElementById("updatedialog");
+            const showbox = (show) => show ? dialog.showModal() : dialog.close();
+        </script>
+    </section>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layoutt(content)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/adminbase.css}">
+    <link rel="stylesheet" th:href="@{/css/adminhome.css}">
+    <link rel="stylesheet" th:href="@{/css/adminproduct.css}">
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <nav id="navbar">
+        <a href="/admin/adminhome"><i class="fa-regular fa-house"></i> Get Food</a>
+        <a href="/admin/adminhome"> <i class="fa-solid fa-shop"></i> </a>
+        <a href="/logout"><i class="fa-solid fa-right-to-bracket"></i> logout</a>
+    </nav>
+    <div id="mainbody">
+        <section th:replace="${content}"></section>
+
+    </div>
+</body>
+
+</html>

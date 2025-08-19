@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <link rel="stylesheet" th:href="@{/css/profile.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+</head>
+
+<body>
+  <div th:replace="~{navbar :: updatedNavbar}"></div>
+  <div id="main-container">
+    <div id="profile-container">
+      <img th:src="${user.profilebase64} ? 'data:image/jpeg;base64,' + ${user.profilebase64} : ''" alt="Profile picture"
+        id="profile-img" style="width: 8vw; height: 15vh; box-shadow: 0 1px 2px white; margin: 2%;" />
+      <h3 id="edit-toggle">Edit Profile</h3>
+      <form id="profile-form" action="/user/profile/update" th:object="${updateuser}" method="post"
+        enctype="multipart/form-data">
+        <input type="hidden" th:value="${user.id}" name="id" />
+        <h1 id="fullname-display" th:text="${user.fullname}">John Doe</h1>
+        <input id="fullname-input" type="text" th:field="${updateuser.fullname}" th:value="${user.fullname}"
+          name="fullname" style="display: none;" />
+
+        <p><strong>User Id :</strong> <span th:text="${user.id}">7</span></p>
+        <p><strong>Phone :</strong> <span th:text="${user.phone}">7654645645</span></p>
+        <p>
+          <strong>Email :</strong>
+          <span id="email-display" th:text="${user.email}">john.doe@example.com</span>
+          <input id="email-input" th:field="${updateuser.email}" type="email" value="${user.email}" name="email"
+            style="display: none;"  />
+        </p>
+        <p>
+          <strong>Address :</strong>
+          <span id="address-display" th:text="${user.address}">New York, USA</span>
+          <input id="address-input" th:field="${updateuser.address}" type="text" th:value="${user.address}"
+            name="address" style="display: none;" />
+        </p>
+        <p>
+          <strong>Pincode :</strong>
+          <span id="pincode-display" th:text="${user.pincode}">412105</span>
+          <input id="pincode-input" th:field="${updateuser.pincode}" type="text" th:value="${user.pincode}"
+            name="pincode" style="display: none;" />
+        </p>
+        <p><strong>Username :</strong> <span th:text="${user.username}">testuser</span></p>
+        <p>
+          <strong>Password :</strong>
+          <span id="password-display">*********</span>
+          <input id="password-input" th:field="${updateuser.password}" type="text" placeholder="*******"
+            name="password" style="display: none;" />
+        </p>
+        <p>
+          <span id="profile2-display">.</span>
+          <input id="profile2-input" th:field="${updateuser.profile2}" type="file" name="profile2"
+            style="display: none;" />
+        </p>
+
+        <div id="edit-buttons" style="display: none;">
+          <button type="submit">Save</button>
+          <button type="button" onclick="toggleEditMode(false)">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
+  <script>
+    function toggleEditMode(isEditing) {
+      const fields = ['fullname', 'email', 'address', 'pincode', 'password', 'profile2'];
+      const editToggle = document.getElementById('edit-toggle');
+      const editButtons = document.getElementById('edit-buttons');
+
+      fields.forEach(field => {
+        const display = document.getElementById(`${field}-display`);
+        const input = document.getElementById(`${field}-input`);
+        if (isEditing) {
+          display.style.display = 'none';
+          input.style.display = 'inline';
+        } else {
+          display.style.display = 'inline';
+          input.style.display = 'none';
+        }
+      });
+
+      editToggle.textContent = isEditing ? 'Editing...' : 'Edit Profile';
+      editButtons.style.display = isEditing ? 'block' : 'none';
+    }
+
+    document.getElementById('edit-toggle').addEventListener('click', () => {
+      toggleEditMode(document.getElementById('edit-buttons').style.display === 'none');
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    
+    <main id="home-main-container">
+      <nav id="navbar">
+        <a th:href="@{/home}"><i class="fa-solid fa-burger"></i> Get Food</a>
+        <div id="navbar-center-div">
+          <a th:href="@{/home}">HOME</a>
+          <a th:href="@{/user/menu}">MENU</a>
+          <a href="#">ABOUT</a>
+          <a href="#">CONTACT US</a>
+        </div>
+        <div id="navbar-second-div">
+          <a th:href="@{/register}"><i class="fa-regular fa-user"></i>  </a>
+          <a href="#"><i class="fa-solid fa-cart-shopping"></i>  </a>
+          <a th:href="@{/signin}"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+        </div>
+      </nav>
+      <div id="main-body">
+        <div id="burger-png">
+          <h2>Taste the World at Your Doorstep</h2>
+          <p>
+            Welcome to our Food Ordering Site, your ultimate destination for
+            delicious meals delivered right to your door! Explore a wide variety
+            of cuisines, from savory burgers and fresh salads to exotic
+            international dishes, all crafted with the finest ingredients. With
+            an easy-to-use interface, secure payment options, and lightning-fast
+            delivery, satisfying your cravings has never been simpler. Order now
+            and enjoy a delightful dining experience from the comfort of your
+            home!
+          </p>
+          <div id="orders-now">Order Now..</div>
+        </div>
+
+      </div>
+    </main>
+  </body>
+</html>

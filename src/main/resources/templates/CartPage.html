@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Cart Page</title>
+  <link rel="stylesheet" th:href="@{/css/cart.css}" />
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body>
+  <div th:replace="~{navbar :: updatedNavbar}"></div>
+  <div id="cartpage-main-container">
+    <div id="cartpage-cart">
+      <h1>Food Cart</h1>
+      <div id="title">
+        <span>Name</span>
+        <span>Price</span>
+        <span>Quantity</span>
+        <span id="twotitle"><p>Total Price</p> <p>delete</p></span>
+      </div>
+      <div id="dataBlock" th:each="cartfood : ${cartfoods}">
+        <span th:text="${cartfood.name}"></span>
+        <span th:text="${cartfood.price}"></span>
+        <div id="quantityDiv">
+          <a class="plusminus" th:href="@{/user/decreaseQuantity/{id}(id=${cartfood.id})}">
+            <i class="fa-solid fa-minus"></i>
+          </a>
+          <span id="quantity" th:text="${cartfood.quantity}"></span>
+          <a class="plusminus" th:href="@{/user/increaseQuantity/{id}(id=${cartfood.id})}">
+            <i class="fa-regular fa-plus"></i>
+          </a>
+        </div>
+
+        <span id="totalpriceDiv">
+          <p class="totalprice" th:text="${cartfood.totalprice}"> </p>
+          <a class="deletebtn" th:href="@{/user/removeCartFood/{id}(id=${cartfood.id})}">
+            <i class="fa-regular fa-trash-can"></i>
+          </a>
+        </span>
+      </div>
+      <div >
+        <span>Total Amount :</span>
+        <span th:text="${finalprice}"></span>
+      </div>
+
+      <div id="cart-buttons">
+        <a href="/user/menu">Continue ordering</a>
+        <a href="/user/procced">Checkout</a>
+      </div>
+    </div>
+  </div>
+  </section>
+</body>
+
+</html>

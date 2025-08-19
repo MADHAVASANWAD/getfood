@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout Page</title>
+    <link rel="stylesheet" th:href="@{/css/checkoutpage.css}">
+    <link rel="stylesheet" href="../static/css/checkoutpage.css">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+</head>
+
+<body>
+    <div th:replace="~{navbar :: updatedNavbar}"></div>
+    <div id="CheckOutPage-container">
+        <div id="checkout">
+            <h1 id="billing">Billing</h1>
+            <div id="totalpriceDiv2">
+                <div>Delivery fees: Free</div>
+                <div>Discount: 0%</div>
+                <div>Total Price: <span th:text="${finalprice}"></span></div>
+            </div>
+            <div id="Payment-methods">
+                <h1>Payment Methods</h1>
+                <div class="payment-option">
+                    <input type="radio" name="payment" id="cash" value="cash" />
+                    <label for="cash" id="cashlabel">Cash On Delivery</label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" name="payment" id="card" value="card" />
+                    <label for="card" id="cardlabel">Card Payment</label>
+                </div>
+                <form action="/user/submit-payment" method="post" id="cashform">
+                    <p>Enter Address</p>
+                    <input type="text" name="address" id="address" placeholder="Enter Address">
+                    <input type="hidden" name="method" id="method" value="Cash_On_Delivery">
+                    <button type="submit">Confirm Payment</button>
+                </form>
+                <form action="/user/submit-payment" method="post" id="cardform">
+                    <p>Card Payment Delivery selected. Please confirm your orders.</p>
+                    <input type="hidden" name="address" id="address" >
+                    <input type="hidden" name="method" id="method" value="Card_Payment">
+                    <button type="submit">Confirm Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cashRadio = document.getElementById('cash');
+            const cardRadio = document.getElementById('card');
+            const cashForm = document.getElementById('cashform');
+            const cardForm = document.getElementById('cardform');
+
+            function toggleForms() {
+                if (cashRadio.checked) {
+                    cashForm.classList.add('active');
+                    cardForm.classList.remove('active');
+                } else if (cardRadio.checked) {
+                    cardForm.classList.add('active');
+                    cashForm.classList.remove('active');
+                } else {
+                    cashForm.classList.remove('active');
+                    cardForm.classList.remove('active');
+                }
+            }
+
+            cashRadio.addEventListener('change', toggleForms);
+            cardRadio.addEventListener('change', toggleForms);
+        });
+    </script>
+
+</body>
+
+</html>

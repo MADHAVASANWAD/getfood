@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu</title>
+  <link rel="stylesheet" th:href="@{/css/menu.css}" />
+  <link rel="stylesheet" th:href="@{/css/home.css}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+</head>
+
+<body>
+  <div th:replace="~{navbar :: updatedNavbar}"></div>
+
+  <div id="menu-container">
+    <div id="cat-title">
+      <h1>Categories</h1>
+    </div>
+    <div id="menu-bar">
+      <a th:href="@{/user/filter/all}">All</a>
+      <a th:href="@{/user/filter/Low-High}">Low-High</a>
+      <a th:href="@{/user/filter/High-Low}">High-Low</a>
+    </div>
+
+    <div id="food-container">
+      <div id="card-container">
+        <th:block th:each="item : ${fooditems}">
+          <div id="card">
+            <a th:href="@{/user/view/{id}(id=${item.id})}">
+              <img th:src="${item.base64image} ? 'data:image/jpg;base64,' + ${item.base64image} : ''"
+                th:alt="'Image of ' + ${item.name}" th:unless="${item.base64image} == null"
+                style="width: 10vw; height: 10vh" />
+              <span> Name : </span> <span th:text="${item.name}"></span>
+              <p>Discount : 0%</p>
+            </a>
+            <span> Price : </span><span th:text="${item.price}"></span>
+            <a id="addtocart" th:href="@{/user/cart/insert/{id}(id=${item.id})}">Add</a>
+          </div>
+        </th:block>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialog</title>
+    <link rel="stylesheet" href="../static/css/test3.css">
+</head>
+
+<body>
+
+    <div id="test3-container">
+
+        <nav id="navbar">
+            <button onclick=showbox(true)>Login</button>
+            <button onclick=showbox2(true)>Register</button>
+        </nav>
+
+        <div id="form-container">
+            <dialog id="loginform">
+                <form action="#" id="login" class="same">
+                    username:
+                    <input type="text" placeholder="enter username" />
+                    password:
+                    <input type="text" placeholder="enter password" />
+                    <button type="submit">login</button>
+                    <button type="button" onclick=showbox(false)>cancled</button>
+                </form>
+            </dialog>
+
+            <dialog id="registerform">
+                <form action="#" id="register" class="same">
+                    name:
+                    <input type="text" placeholder="enter name" />
+                    email:
+                    <input type="email" placeholder="enter email" />
+                    username:
+                    <input type="text" placeholder="enter username" />
+                    password:
+                    <input type="text" placeholder="enter password" />
+                    <button type="submit">Register</button>
+                    <button type="button" onclick=showbox2(false)>cancled</button>
+                </form>
+            </dialog>
+        </div>
+    </div>
+    <script>
+            const loginform = document.getElementById("loginform");
+            const registerform = document.getElementById("registerform");
+
+            const showbox = (show) => show ? loginform.showModal() : loginform.close();
+            const showbox2 = (s) => s ? registerform.showModal() : registerform.close();
+
+    </script>
+
+</body>
+
+</html>

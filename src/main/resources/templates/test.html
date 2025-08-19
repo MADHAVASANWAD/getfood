@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="header">
+        <h1>Header Section</h1>
+    </div>
+
+    <div th:fragment="content">
+        <p>Main content goes here.</p>
+        <div th:replace="~{test2 :: test2div}"></div>
+    </div>
+
+    <div th:fragment="footer">
+        <p>Footer Section &copy; 2025</p>
+    </div>
+</body>
+</html>

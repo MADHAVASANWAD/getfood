@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{adminbase::layoutt(~{::section})}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>admin orders page</title>
+    <link rel="stylesheet" href="../static/css/adminproduct.css" />
+</head>
+
+<body>
+    <section>
+        <div id="product-container">
+            <div id="form-container">
+                <div class="realaddform">
+                    <form action="/admin/filter/orders" id="realaddform" method="post" class="AddUpdateForm" enctype="multipart/form-data">
+                        <h3>Filter</h3>
+                        <input type="text" name="search" class="form-input" placeholder="search here" />
+                        <button type="submit" class="form-button">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="productBox">
+                <div class="allproducts">
+                    <div>
+                        <span>Total Orders : </span>
+                        <span th:text="${totalorders}">45</span>
+                    </div>
+                    <div>
+                        <span>Delivered : </span>
+                        <span th:text="${totaldelivered}">10</span>
+                    </div>
+                    <div>
+                        <span>Pendings : </span>
+                        <span th:text="${totalPendings}">23</span>
+                    </div>
+                </div>
+                <div id="titleNames">
+                    <span>Order Id</span>
+                    <span>Customer Name</span>
+                    <span>Food Name</span>
+                    <span>Quantity</span>
+                    <span>Total Price</span>
+                    <span>Payment-method</span>
+                    <span>Order Date</span>
+                    <span>Address</span>
+                    <span>Delivery Date</span>
+                    <span>Status</span>
+                    <span>Edit/Delete</span>
+                </div>
+                <div id="allproducts" th:each="orders : ${orders}">
+                    <p th:text="${orders.orderid}">9978-7845-6121-2213</p>
+                    <p th:text="${orders.customername}">kriti</p>
+                    <p th:text="${orders.foodname}">pizza</p>
+                    <p th:text="${orders.foodquantity}">5</p>
+                    <p th:text="${orders.totalamount}">759.89</p>
+                    <p th:text="${orders.paymentmethod}">Card_Payment</p>
+                    <p th:text="${orders.orderdate}">12/07/2025</p>
+                    <p th:text="${orders.deliveryaddress}">alandi,pune,maharashtra</p>
+                    <p th:text="${orders.deliverydate}">25/07/2025</p>
+                    <p th:text="${orders.orderstatus}">PENDING</p>
+                    <div>
+                        <button id="updatebutton" class="Update-delete-button" onclick=showbox(true)>Update</button>
+                    </div>
+
+                    <dialog id="updatedialog">
+                        <form action="/admin/update/orderStatus" method="post" class="updateform">
+                            <h1>Update Order</h1>
+                            <label for="orderid">Order Id</label>
+                            <input type="text" id="orderid" name="orderid" th:value="${orders.orderid}" class="form-input"
+                                placeholder="Enter Order Id">
+
+                            <label for="orderstatus">Status</label>
+                            <select name="orderstatus" class="form-input">
+                                <option value="PROCESSING">Processing</option>
+                                <option value="SHIPPED">Shipped</option>
+                                <option value="DELIVERED">Delivered</option>
+                                <option value="CANCELLED">Cancelled</option>
+                            </select>
+                            <button type="submit"> Update</button>
+                            <button type="button" onclick=showbox(false)>Cancel</button>
+                        </form>
+                    </dialog>
+                </div>
+            </div>
+        </div>
+        <script>
+            const dialog = document.getElementById("updatedialog");
+            const showbox = (show) => show ? dialog.showModal() : dialog.close();
+        </script>
+    </section>
+</body>
+
+</html>

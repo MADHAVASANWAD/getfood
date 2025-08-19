@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#cartpage-main-container {
+  font-family: cursive;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(229, 239, 240);
+  text-align: center;
+}
+
+#cartpage-cart {
+  width: 80vw;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  box-shadow: 0 1px 1px rgb(244, 237, 237);
+  padding: 5%;
+}
+
+#title {
+  width: 100%;
+  height: 5vh;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(181, 168, 168, 0.395);
+  padding: 1%;
+}
+#twotitle{
+  display: flex;
+justify-content: space-between;
+  width: 20%;
+}
+
+#dataBlock {
+  width: 100%;
+  height: 6vh;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(181, 168, 168, 0.395);
+  padding: 1%;
+}
+#cart-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 8vh;
+  padding: 1%;
+}
+
+#cart-buttons a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 15%;
+  border: 1px solid black;
+  padding: 1%;
+  border-radius: 20px;
+  text-decoration: none;
+  color: black;
+}
+
+span{
+  width: 10%;
+}
+
+#quantity{
+  width: 100%;
+  height: 100%;
+  border: 0.5px solid black;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.plusminus{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 15px;
+  height: 15px;
+  text-decoration: none;
+  color: black;
+  font-family: cursive;
+  margin: 1%;
+}
+
+#quantityDiv{
+  margin-left: 10%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 10%;
+}
+
+#totalpriceDiv{
+   display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 20%;
+
+}
+
+.deletebtn .totalprice{
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  color: black;
+}
