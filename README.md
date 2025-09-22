@@ -130,7 +130,7 @@ Installation:
 
 Clone the repository:
 
-git clone https://github.com/your-username/GetFood.git
+git clone https://github.com/MADHAVASANWAD/GetFood.git
 
 
 
@@ -142,7 +142,7 @@ cd GetFood
 
 Configure the MySQL database in application.properties:
 
-spring.datasource.url=jdbc:mysql://localhost:3306/getfood_db
+spring.datasource.url=jdbc:mysql://localhost:3306/getfood
 spring.datasource.username=your_username
 spring.datasource.password=your_password
 spring.jpa.hibernate.ddl-auto=update
@@ -155,7 +155,7 @@ mvn spring-boot:run
 
 
 
-Access the application at http://localhost:8080.
+Access the application at http://localhost:8081/home.
 
 
 
