@@ -1,4 +1,4 @@
-GetFood
+#GetFood
 
 Project Overview
 
@@ -10,7 +10,7 @@ Features
 
 
 
-Customer Features:
+#Customer Features:
 
 
 
@@ -28,7 +28,7 @@ Place orders securely.
 
 
 
-Admin Tools:
+#Admin Tools:
 
 
 
@@ -50,7 +50,7 @@ Manage user details and accounts.
 
 Technologies Used
 
-Backend
+#Backend
 
 
 
@@ -74,7 +74,8 @@ Spring Security: Provides robust security features for authentication and author
 
 MySQL: A relational database management system for storing and managing data.
 
-Frontend
+
+#Frontend
 
 
 
